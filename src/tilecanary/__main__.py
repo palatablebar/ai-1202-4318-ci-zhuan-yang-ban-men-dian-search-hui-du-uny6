@@ -10,6 +10,7 @@ from .domain import COMMAND, TITLE
 from .http_api import server
 from .primitives import Problem, decode, record
 from .domain import replay, sample_document
+from .sheet import sheet_from_args
 
 
 def accept_document(target):
@@ -27,6 +28,20 @@ def parser():
         accept_document(actions.add_parser(command)).set_defaults(handler=write,method=method)
     for label,handler in [('status',state),('bootstrap',initial),('demo',walk)]:
         actions.add_parser(label).set_defaults(handler=handler)
+    sheet_parser = actions.add_parser('sheet', help='按门店+饰面用现有查询接口出具生效版本单')
+    sheet_parser.add_argument('--input', default=None, help='完整 find-swatch 请求 JSON；提供时忽略 --branch/--finish/--query')
+    sheet_parser.add_argument('--branch', help='门店标识，对应 facts.branch')
+    sheet_parser.add_argument('--finish', help='饰面标识，对应 facts.finish')
+    sheet_parser.add_argument('--query', help='查询词；短工艺代号可只放代号')
+    sheet_parser.add_argument('--at', type=int, default=None, help='UTC Unix 秒，省略取当前时间')
+    sheet_parser.add_argument('--mode', default='floor', choices=['floor','counter'])
+    sheet_parser.add_argument('--gray', dest='gray', action='store_true', default=True)
+    sheet_parser.add_argument('--no-gray', dest='gray', action='store_false')
+    sheet_parser.add_argument('--limit', type=int, default=20)
+    sheet_parser.add_argument('--request', default=None, help='幂等请求键；省略按输入指纹生成')
+    sheet_parser.add_argument('--locale', default=None)
+    sheet_parser.add_argument('--role', default='reader', choices=['reader','reviewer','operator'])
+    sheet_parser.set_defaults(handler=sheet_main)
     network = actions.add_parser('serve')
     network.add_argument('--bind',default='127.0.0.1')
     network.add_argument('--port',type=int,default=8000)
@@ -51,6 +66,10 @@ def write(args):
 
 def ask(args):
     return Desk(args.db).lookup(load(args.input),principal(args.role))
+
+
+def sheet_main(args):
+    return sheet_from_args(None, args)
 
 
 def walk(args):

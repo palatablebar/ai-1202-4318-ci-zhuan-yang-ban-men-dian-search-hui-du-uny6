@@ -1,0 +1,78 @@
+{
+  "sheet": "effective-version",
+  "scope": {
+    "branch": "north",
+    "finish": "matte",
+    "mode": "floor"
+  },
+  "at": 1796176800,
+  "request": "sheet-north-matte-1796176800",
+  "query": "查 素面板",
+  "edition": 1,
+  "settings_stamp": "b2491afac7050e49b0b0fe28d9fd5ccbe7519c8dd06ed84b251027f23620eafb",
+  "versions": {
+    "terms": 1,
+    "index": 1,
+    "policy": 1,
+    "receipt": 1
+  },
+  "status": "matched",
+  "recall_counts": {
+    "considered": 2,
+    "eligible": 1,
+    "withheld": 1,
+    "rendered": 1,
+    "indexed": 3,
+    "query_coverage": 1.0,
+    "paths": {
+      "lexical": 2,
+      "facet": 2,
+      "domain": 2
+    }
+  },
+  "filters": {
+    "STABLE_STANDBY": 1
+  },
+  "effective_versions": [
+    {
+      "rank": 1,
+      "key": "desk-a",
+      "label": "哑光压花柜",
+      "revision": 1,
+      "group": "north",
+      "build": "v2",
+      "reason": "CANARY_ACCEPTED",
+      "score": 0.79,
+      "sources": [
+        "lexical",
+        "facet",
+        "domain"
+      ],
+      "matched": [
+        "瓷砖",
+        "样板"
+      ],
+      "until": 1796205600
+    }
+  ],
+  "business_result": {
+    "builds": [
+      "v2"
+    ],
+    "candidate_rejected": false,
+    "serving_entries": 1
+  },
+  "branch_release": {
+    "largest_corrected_support": 2.761904761904762,
+    "issued_by_group": {
+      "north": [
+        {
+          "record": "desk-a",
+          "revision": 1,
+          "reason": "CANARY_ACCEPTED"
+        }
+      ]
+    },
+    "omitted_candidates": 0
+  }
+}

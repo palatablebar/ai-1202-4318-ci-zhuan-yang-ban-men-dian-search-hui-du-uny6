@@ -46,11 +46,26 @@ class Postings:
             self.collection.update(distribution)
             self.token_total += mass
 
-    def lexical(self, terms, eligible):
-        lexicon = sorted({symbol for phrase in terms for symbol in fragments(phrase) if symbol in self.collection})
+    def scope_background(self, scope):
+        # 词频只按本单的门店+饰面生效切片重估：别店或异饰面的增撤不得改变
+        # 本店本饰面的背景模型，大店上新的高频词也就不会带偏新店排序。
+        branch, finish = scope
+        background = Counter()
+        total = 0
+        for reference, (mass, distribution) in self.language_models.items():
+            fields = self.documents[reference].get('fields') or {}
+            if fields.get('store') == branch and fields.get('finish') == finish:
+                background.update(distribution)
+                total += mass
+        return background, total
+
+    def lexical(self, terms, eligible, *, background=None, token_total=None):
+        if background is None:
+            background, token_total = self.collection, self.token_total
+        lexicon = sorted({symbol for phrase in terms for symbol in fragments(phrase) if symbol in background})
         if len(lexicon) == 0:
             return {}
-        prior = {symbol:self.collection[symbol]/self.token_total for symbol in lexicon}
+        prior = {symbol: background[symbol] / token_total for symbol in lexicon} if token_total else {symbol: 0.0 for symbol in lexicon}
         weights = {}
         for candidate in eligible:
             length, distribution = self.language_models[candidate]
@@ -71,9 +86,22 @@ class Postings:
                   if any(any(term in field for field in (*fields, *self.tags[name])) for term in negative)}
         return self.documents.keys() - denied
 
+    def tag_covers(self, name, term):
+        # 短工艺代号可能只完整写在标签里（含 -/_/空格或中英混排），
+        # 按片段集合判断标签是否对得上，而不是要求代号原文出现在正文。
+        wanted = set(fragments(term))
+        if not wanted:
+            return False
+        for tag in self.tags[name]:
+            if wanted.issubset(set(fragments(tag))):
+                return True
+        return False
+
     def matched(self, name, terms):
         title, detail = self.display[name]
-        return tuple(term for term in terms if term in title or term in detail or term in self.tags[name])
+        return tuple(term for term in terms
+                     if term in title or term in detail or term in self.tags[name]
+                     or self.tag_covers(name, term))
 
     def secondary(self, terms, eligible):
         wanted = set(terms)
@@ -82,10 +110,11 @@ class Postings:
             profile = self.documents[handle]
             members = frozenset(part for tag in self.tags[handle] for part in UNIT.findall(tag))
             alias = wanted & members
+            tag_terms = set(alias) | {term for term in wanted if self.tag_covers(handle, term)}
             direct = sum(unit == profile['group'] or unit == handle for unit in wanted)
-            if alias or direct:
+            if tag_terms or direct:
                 coverage = len(alias)/max(1,len(members))
-                matches[handle] = direct * 3 + coverage + len(alias)
+                matches[handle] = direct * 3 + coverage + len(tag_terms)
         return matches
 
 

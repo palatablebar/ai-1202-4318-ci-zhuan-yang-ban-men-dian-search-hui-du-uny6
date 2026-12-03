@@ -22,6 +22,27 @@ PYTHONPATH=src python3 -m tilecanary status
 
 `bootstrap` 把随附数据写入空台账。`find-swatch --input 文件` 读取一条 JSON 查询，`import`、`publish`、`rollback`、`signal` 接受同样的输入方式。`--input -` 从标准输入读取。请求结构见 [接口与数据说明](docs/SPEC.md)。
 
+## 门店饰面生效版本单
+
+`sheet` 子命令复用同一个 `find-swatch` 查询链路（HTTP 即 `POST /api/find-swatch`），按 `facts.branch` + `facts.finish` 出一张带版号、名次、对象修订号与召回计数的生效版本单：
+
+```bash
+PYTHONPATH=src python3 -m tilecanary --db state/catalog.sqlite3 bootstrap
+PYTHONPATH=src python3 -m tilecanary --db state/catalog.sqlite3 sheet \
+  --branch north --finish matte --query '查 素面板' --at 1796176800 \
+  --request sheet-north-matte
+# 也可用 --input sheet.json，请求体与 find-swatch 完全一致；--input - 读标准输入
+```
+
+词项似然比的背景词频与每路名次只在该 `(门店, 饰面)` 的当前生效目录切片内重估：
+
+- 两张单之间只增撤**别店或异饰面**样板时，同一输入的名次、分数、`retrieval_paths` 与渲染计数保持一致，大店上新的连锁高频词不会带偏新店。
+- 本店本饰面样板发布或撤回后，下一张单随新发布版号重建切片词频；撤回样板不在新版目录中，随即退出结果。
+- 只搜短工艺代号（如 `GY-07`、`TF_12`、`工01`）时，正文未写代号但标签按片段对得上的合规版本同样进榜，标签证据计入 `matched` 与 `metrics.query_coverage`。
+- 跨店/异饰面候选仍进入总候选流，由业务裁决记录 `STORE_OR_FINISH_MISMATCH`，保证 `metrics.considered = eligible + withheld` 可对账。
+
+该约束由 `tests/test_effective_sheet.py` 回归。
+
 ## 启动服务
 
 ```bash
