@@ -1,0 +1,416 @@
+{
+  "after": [
+    {
+      "at": 1796176830,
+      "data": {
+        "receipt": "tile-03",
+        "success": false
+      },
+      "event": "service-change",
+      "kind": "outcome",
+      "revision": 1,
+      "target": "desk-a"
+    }
+  ],
+  "aliases": [
+    {
+      "priority": 5,
+      "target": "瓷砖 样板",
+      "term": "素面板"
+    }
+  ],
+  "aliases_next": [
+    {
+      "priority": 7,
+      "target": "瓷砖 样板 复核",
+      "term": "素面板"
+    }
+  ],
+  "at": 1796176800,
+  "before": [
+    {
+      "at": 1796176741,
+      "data": {
+        "arm": "candidate",
+        "propensity": 0.7,
+        "receipt": "tile-01"
+      },
+      "event": "result-seen-1",
+      "kind": "exposure",
+      "revision": 1,
+      "target": "desk-a"
+    },
+    {
+      "at": 1796176771,
+      "data": {
+        "receipt": "tile-01",
+        "success": true
+      },
+      "event": "review-passed-1",
+      "kind": "outcome",
+      "revision": 1,
+      "target": "desk-a"
+    },
+    {
+      "at": 1796176742,
+      "data": {
+        "arm": "candidate",
+        "propensity": 0.75,
+        "receipt": "tile-02"
+      },
+      "event": "result-seen-2",
+      "kind": "exposure",
+      "revision": 1,
+      "target": "desk-a"
+    },
+    {
+      "at": 1796176772,
+      "data": {
+        "receipt": "tile-02",
+        "success": true
+      },
+      "event": "review-passed-2",
+      "kind": "outcome",
+      "revision": 1,
+      "target": "desk-a"
+    },
+    {
+      "at": 1796176743,
+      "data": {
+        "arm": "candidate",
+        "propensity": 0.1,
+        "receipt": "tile-03"
+      },
+      "event": "result-seen-3",
+      "kind": "exposure",
+      "revision": 1,
+      "target": "desk-a"
+    }
+  ],
+  "delta": {
+    "batch": "approved-correction",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "瓷砖样板哑光柜使用新版词项索引，复核时按门店曝光概率加权。",
+        "closes": 1796205600,
+        "fields": {
+          "build": "v2",
+          "cohort": "candidate",
+          "counter_only": false,
+          "finish": "matte",
+          "quality_floor": 0.55,
+          "sample_min": 2,
+          "store": "north"
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "哑光压花柜复核",
+        "market": "showroom",
+        "opens": 1796173200,
+        "revision": 2,
+        "tags": [
+          "瓷砖",
+          "样板",
+          "复核"
+        ]
+      },
+      {
+        "key": "archived-proof",
+        "revision": 2,
+        "withdraw": true
+      }
+    ]
+  },
+  "expect": {
+    "baseline": "CANARY_ACCEPTED"
+  },
+  "feed": {
+    "batch": "initial-shipment",
+    "rows": [
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "瓷砖样板哑光柜使用新版词项索引，复核时按门店曝光概率加权。",
+        "closes": 1796205600,
+        "fields": {
+          "build": "v2",
+          "cohort": "candidate",
+          "counter_only": false,
+          "finish": "matte",
+          "quality_floor": 0.55,
+          "sample_min": 2,
+          "store": "north"
+        },
+        "group": "north",
+        "key": "desk-a",
+        "label": "哑光压花柜",
+        "market": "showroom",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "瓷砖",
+          "样板"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "瓷砖样板釉面色卡的备用目录仍按旧展示顺序提供可查询位置。",
+        "closes": 1796205600,
+        "fields": {
+          "build": "v1",
+          "cohort": "stable",
+          "counter_only": false,
+          "finish": "matte",
+          "quality_floor": 0.55,
+          "sample_min": 2,
+          "store": "north"
+        },
+        "group": "south",
+        "key": "desk-b",
+        "label": "釉面色卡墙",
+        "market": "showroom",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "瓷砖",
+          "样板"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "瓷砖样板哑光柜使用新版词项索引，复核时按门店曝光概率加权。",
+        "closes": 1796205600,
+        "fields": {
+          "build": "v2",
+          "cohort": "candidate",
+          "counter_only": false,
+          "finish": "matte",
+          "quality_floor": 0.55,
+          "sample_min": 2,
+          "store": "north"
+        },
+        "group": "scheduled",
+        "key": "early-proof",
+        "label": "哑光压花柜待生效",
+        "market": "showroom",
+        "opens": 1796188800,
+        "revision": 1,
+        "tags": [
+          "瓷砖",
+          "样板"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "瓷砖样板釉面色卡的备用目录仍按旧展示顺序提供可查询位置。",
+        "closes": 1796176740,
+        "fields": {
+          "build": "v1",
+          "cohort": "stable",
+          "counter_only": false,
+          "finish": "matte",
+          "quality_floor": 0.55,
+          "sample_min": 2,
+          "store": "north"
+        },
+        "group": "archived",
+        "key": "archived-proof",
+        "label": "釉面色卡墙旧档",
+        "market": "showroom",
+        "opens": 1796167800,
+        "revision": 1,
+        "tags": [
+          "瓷砖",
+          "样板"
+        ]
+      },
+      {
+        "audience": [
+          "reviewer"
+        ],
+        "body": "瓷砖样板哑光柜使用新版词项索引，复核时按门店曝光概率加权。",
+        "closes": 1796205600,
+        "fields": {
+          "build": "v2",
+          "cohort": "candidate",
+          "counter_only": false,
+          "finish": "matte",
+          "quality_floor": 0.55,
+          "sample_min": 2,
+          "store": "north"
+        },
+        "group": "review",
+        "key": "restricted-proof",
+        "label": "复核留存件",
+        "market": "showroom",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "瓷砖",
+          "样板"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "文号互查与回执底稿",
+        "closes": 1796205600,
+        "fields": {
+          "build": "v1",
+          "cohort": "stable",
+          "counter_only": false,
+          "finish": "matte",
+          "quality_floor": 0.55,
+          "sample_min": 2,
+          "store": "north"
+        },
+        "group": "records",
+        "key": "work-notice",
+        "label": "归档索引移交登记",
+        "market": "showroom",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "register-bridge"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "瓷砖样板哑光柜使用新版词项索引，复核时按门店曝光概率加权。",
+        "closes": 1796205600,
+        "fields": {
+          "build": "v2",
+          "cohort": "candidate",
+          "counter_only": false,
+          "finish": "matte",
+          "quality_floor": 0.55,
+          "sample_min": 2,
+          "store": "north"
+        },
+        "group": "north",
+        "key": "invalid-fields",
+        "label": "",
+        "market": "showroom",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "瓷砖",
+          "样板"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "瓷砖样板哑光柜使用新版词项索引，复核时按门店曝光概率加权。",
+        "closes": 1796205600,
+        "fields": {
+          "build": "v2",
+          "cohort": "candidate",
+          "counter_only": false,
+          "finish": "matte",
+          "quality_floor": 0.55,
+          "sample_min": 2,
+          "store": "north"
+        },
+        "group": "north",
+        "key": "branch-external",
+        "label": "哑光压花柜",
+        "market": "other-branch",
+        "opens": 1796173200,
+        "revision": 1,
+        "tags": [
+          "瓷砖",
+          "样板"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "瓷砖样板哑光柜使用新版词项索引，复核时按门店曝光概率加权。",
+        "closes": 1796205600,
+        "fields": {
+          "build": "v2",
+          "cohort": "candidate",
+          "counter_only": false,
+          "finish": "matte",
+          "quality_floor": 0.55,
+          "sample_min": 2,
+          "store": "north"
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "哑光压花柜",
+        "market": "showroom",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "瓷砖",
+          "样板"
+        ]
+      },
+      {
+        "audience": [
+          "reader",
+          "reviewer"
+        ],
+        "body": "瓷砖样板哑光柜使用新版词项索引，复核时按门店曝光概率加权。",
+        "closes": 1796205600,
+        "fields": {
+          "build": "v2",
+          "cohort": "candidate",
+          "counter_only": false,
+          "finish": "matte",
+          "quality_floor": 0.55,
+          "sample_min": 2,
+          "store": "north"
+        },
+        "group": "north",
+        "key": "contested-source",
+        "label": "冲突来源",
+        "market": "showroom",
+        "opens": 1796173200,
+        "revision": 5,
+        "tags": [
+          "瓷砖",
+          "样板"
+        ]
+      }
+    ]
+  },
+  "normal": {
+    "at": 1796176800,
+    "facts": {
+      "branch": "north",
+      "finish": "matte",
+      "gray_enabled": true,
+      "mode": "floor"
+    },
+    "limit": 6,
+    "query": "查 素面板",
+    "request": "replay-normal"
+  }
+}

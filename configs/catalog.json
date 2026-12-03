@@ -1,0 +1,31 @@
+{
+  "fields": {
+    "build": {
+      "kind": "text"
+    },
+    "cohort": {
+      "kind": "text"
+    },
+    "counter_only": {
+      "kind": "bool"
+    },
+    "finish": {
+      "kind": "text"
+    },
+    "quality_floor": {
+      "kind": "real",
+      "max": 1000000,
+      "min": 0
+    },
+    "sample_min": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "store": {
+      "kind": "text"
+    }
+  },
+  "market": "showroom",
+  "title": "瓷砖样板门店搜索灰度"
+}
